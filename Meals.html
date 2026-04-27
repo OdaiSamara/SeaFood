@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ar">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Meals</title>
+    <link rel="stylesheet" href="./Style.css" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="./myFunctions.js"></script>
+  </head>
+  <body>
+    <nav>
+      <div>
+        <h2>SeaFoead</h2>
+      </div>
+      <div>
+        <a href="./home.html">Home</a>
+        <a href="./AboutUs.html">About Us</a>
+        <a href="./Meals.html">Meals</a>
+      </div>
+    </nav>
+
+    <h1 class="h-meals">الوجبات</h1>
+
+    <table>
+      <tr>
+        <th>الرمز</th>
+        <th>الوجبة</th>
+        <th>السعر</th>
+        <th>التفاصيل</th>
+        <th>اختيار</th>
+      </tr>
+
+      <!-- وجبة 1 -->
+      <tr>
+        <td>SF-001</td>
+        <td class="ml">سمك</td>
+        <td class="price">110000</td>
+        <td><button class="btn" onclick="toggleDetails(1)">عرض</button></td>
+        <td><input type="checkbox" class="meal" /></td>
+      </tr>
+      <tr id="details1" class="details">
+        <td colspan="5">مأكولات بحرية - مكونات: سمك، توابل</td>
+      </tr>
+
+      <!-- وجبة 2 -->
+      <tr>
+        <td>SF-002</td>
+        <td class="ml">شاورما</td>
+        <td class="price">50000</td>
+        <td><button class="btn"  onclick="toggleDetails(2)">عرض</button></td>
+        <td><input type="checkbox" class="meal" /></td>
+      </tr>
+      <tr id="details2" class="details">
+        <td colspan="5">وجبة شرقية - دجاج، ثوم</td>
+      </tr>
+
+      <!-- وجبة 3 -->
+      <tr>
+        <td>SF-003</td>
+        <td class="ml">بيتزا</td>
+        <td class="price">60000</td>
+        <td><button class="btn"  onclick="toggleDetails(3)">عرض</button></td>
+        <td><input type="checkbox" class="meal" /></td>
+      </tr>
+      <tr id="details3" class="details">
+        <td colspan="5">إيطالية - جبنة، صوص</td>
+      </tr>
+
+      <!-- وجبة 4 -->
+      <tr>
+        <td>SF-004</td>
+        <td class="ml">برغر</td>
+        <td class="price">40000</td>
+        <td><button class="btn"  onclick="toggleDetails(4)">عرض</button></td>
+        <td><input type="checkbox" class="meal" /></td>
+      </tr>
+      <tr id="details4" class="details">
+        <td colspan="5">لحم + خبز</td>
+      </tr>
+
+      <!-- وجبة 5 -->
+      <tr>
+        <td>SF-005</td>
+        <td class="ml">سلطة</td>
+        <td class="price">30000</td>
+        <td><button class="btn"  onclick="toggleDetails(5)">عرض</button></td>
+        <td><input type="checkbox" class="meal" /></td>
+      </tr>
+      <tr id="details5" class="details">
+        <td colspan="5">خضار طازجة</td>
+      </tr>
+    </table>
+
+    <button class="btn" id="keep" onclick="showForm()">متابعة</button>
+
+    <!-- الفورم -->
+    <div id="form">
+      <h2>نموذج الطلب</h2>
+      <label for="name">ادخل الاسم باللغة العربية</label><br />
+      <input type="text" id="name" placeholder="الاسم الكامل" /><br />
+      <label for="national">يجب ان يتألف الرقم من 11 خانة </label><br />
+      <input
+        type="text"
+        id="national"
+        placeholder="الرقم الوطني"
+        required
+      /><br />
+      <label for="birth">أدخل تاريخ ميلادك</label><br />
+      <input type="date" id="birth" /><br />
+      <label for="phone">يجب أن يكون رقم الهاتف mtn syriatel</label><br />
+      <input type="text" id="phone" placeholder="رقم الهاتف" /><br />
+      <label for="email">أدخل أيميل صحيح</label><br />
+      <input type="email" id="email" placeholder="الإيميل" /><br />
+
+      <button class="btn"  onclick="submitOrder()">إرسال</button>
+    </div>
+    <div id="successMsg" style="display: none">
+      <strong >✅ تم إرسال الطلب بنجاح</strong>
+      <p id="orderDetails"></p>
+
+      <button class="btn" onclick="newOrder()">طلب جديد</button>
+    </div>
+  </body>
+</html>
